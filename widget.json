@@ -1,0 +1,74 @@
+{
+    "icon":"img/icon.png",
+    "name":"Discord IPC",
+    "version": "1.0.0-beta",
+    "description":"Displays participants in your current Discord voice channel or call.\n[warning]Requires Discord authorization[/warning]",
+    "assets": [
+        "./img"
+    ],
+    "widgets": [
+        {
+            "category": "social",
+            "icon": "img/icon.png",
+            "id": "discord-ipc",
+            "name": "Discord IPC",
+            "description": "Displays participants in your current Discord voice channel or call.\n[warning]Requires Discord authorization[/warning]",
+            "platform": ["windows", "macos"],
+            "minWidth": 200,
+            "minHeight": 100,
+            "permissions": ["network"],
+            "config": {
+                "autoHide": {
+                    "label": "Auto-hide",
+                    "subLabel": "Hide when not in a channel, or Discord is not running",
+                    "type": "boolean",
+                    "defaultValue": false
+                },
+                "showNames": {
+                    "label": "Show Participant Names",
+                    "type": "boolean",
+                    "defaultValue": true
+                },
+                "alignment": {
+                    "label": "Alignment",
+                    "subLabel": "Where to align participants",
+                    "type": "select",
+                    "options": [ "top-left", "top-center", "top-right", "center-left", "center-center", "center-right", "bottom-left", "bottom-center", "bottom-right" ],
+                    "defaultValue": "top-left"
+                },
+                "participantSize": {
+                    "label": "Participant size",
+                    "subLabel": "The size of a (per) participant inside the widget",
+                    "type": "select",
+                    "options": [
+                        "Small (1 grid cell)",
+                        "Default (2x2 grid cells)",
+                        "Large (3x3 grid cells)",
+                        "XL (4x4 grid cells)",
+                        "XXL (5x5 grid cells)",
+                        "XXXL (6x6 grid cells)"
+                    ],
+                    "defaultValue": "Default (2x2 grid cells)"
+                },
+                "shadow": {
+                    "label": "Shadows",
+                    "subLabel": "Adds a subtle shadow to the widget to improve visibility on busy backgrounds.",
+                    "type": "boolean",
+                    "defaultValue": false
+                },
+                "clientId": {
+                    "label": "Application Client ID",
+                    "subLabel": "[danger]NOTE: Discord RPC API is in closed beta[/danger]\nYou [warning]NEED[/warning] your own client ID to use this widget. For direct widget authorization, enable [code]Public Client[/code] on the Discord OAuth2 page.",
+                    "type": "string",
+                    "defaultValue": ""
+                },
+                "redirectUri": {
+                    "label": "OAuth Redirect URI",
+                    "subLabel": "Must exactly match a Redirect on the Discord OAuth2 page. [warning]Public Client must be enabled[/warning] when authorizing directly from this widget.",
+                    "type": "string",
+                    "defaultValue": "http://localhost"
+                }
+            }
+        }
+    ]
+}

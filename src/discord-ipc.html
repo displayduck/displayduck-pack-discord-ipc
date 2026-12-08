@@ -1,0 +1,68 @@
+{{#if showWidget()}}
+  <div class="discord-ipc-wrapper {{#if shadowsEnabled()}}shadows{{/if}}">
+    <div class="discord-ipc align-{{alignmentClass()}}">
+      {{#if state().participants.length > 0}}
+        <div class="participants-view">
+          <div class="participants">
+            {{#each state().participants}}
+              <div
+                class="participant {{participantClasses(this)}}"
+                data-participant-id="{{this.id}}"
+                style="--participant-size: {{participantGridSize()}};"
+              >
+                <div class="avatar {{#if this.speaking}}speaking{{/if}}">
+                  <img
+                    class="avatar-image {{#if !participantAvatarUrl(this)}}hidden{{/if}}"
+                    src="{{participantAvatarUrl(this)}}"
+                    alt="{{this.username}}"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="avatar-fallback {{#if participantAvatarUrl(this)}}hidden{{/if}}">{{participantInitials(this)}}</div>
+                  <div class="mute">
+                    <img class="mute-icon mute-icon-deafened invert {{#if !participantIsDeafened(this)}}hidden{{/if}}" src="{{ASSETS}}/img/deafened.png" alt="Deafened" />
+                    <img class="mute-icon mute-icon-selfmuted invert {{#if !(this.mute.self && !participantIsDeafened(this))}}hidden{{/if}}" src="{{ASSETS}}/img/mic-selfmuted.png" alt="Self muted" />
+                    <img class="mute-icon mute-icon-servermuted {{#if !(this.mute.server && !this.mute.self && !participantIsDeafened(this))}}hidden{{/if}}" src="{{ASSETS}}/img/mic-servermuted.png" alt="Server muted" />
+                    <img class="mute-icon mute-icon-usermuted invert {{#if !(this.mute.user && !this.mute.self && !this.mute.server && !participantIsDeafened(this))}}hidden{{/if}}" src="{{ASSETS}}/img/mic-muted.png" alt="Muted" />
+                  </div>
+                </div>
+                {{#if showNames()}}
+                  <div class="name-wrapper">
+                    <div class="name">{{participantName(this)}}</div>
+                  </div>
+                {{/if}}
+              </div>
+            {{/each}}
+          </div>
+        </div>
+      {{/if}}
+
+      {{#if state().participants.length === 0}}
+        <div class="disconnected-view">
+          <div class="icon">
+            {{#if state().isLoading}}
+              <img src="{{ASSETS}}/img/loader.gif" alt="Loading" />
+            {{/if}}
+            {{#if !state().isLoading}}
+              <img src="{{ASSETS}}/img/discord.png" class="invert" alt="Discord" />
+            {{/if}}
+          </div>
+          <div class="message">
+            {{#if hasClientId()}}
+              {{state().message}}
+            {{/if}}
+            {{#if !hasClientId()}}
+              No Discord Client ID provided. Please set a valid Client ID in the widget settings to use the Discord IPC widget.
+            {{/if}}
+          </div>
+          {{#if hasClientId() && !state().isLoading && (state().authorizationRequired || state().retryAvailable)}}
+            <button id="login-btn" type="button" class="connect-button">
+              {{#if state().authorizationRequired}}Authorize Discord{{/if}}
+              {{#if !state().authorizationRequired}}Try Again{{/if}}
+            </button>
+          {{/if}}
+        </div>
+      {{/if}}
+    </div>
+  </div>
+{{/if}}

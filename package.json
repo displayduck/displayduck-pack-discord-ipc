@@ -1,0 +1,14 @@
+{
+  "scripts": {
+    "build": "displayduck-compile-pack --pack-dir .",
+    "development": "displayduck-compile-pack --pack-dir . --watch"
+  },
+  "devDependencies": {
+    "@displayduck/base": "^0.3.0",
+    "@displayduck/compiler": "^0.3.0",
+    "@displayduck/ipc": "^0.2.0",
+    "@types/events": "^3.0.3",
+    "events": "^3.3.0"
+  },
+  "main": "./dist/discord-ipc.js"
+}
